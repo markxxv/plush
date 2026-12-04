@@ -27,9 +27,13 @@
 
             <nav>
                 <p class="title">{{ __('Collections') }}</p>
-                @foreach (\App\Models\ProductCollection::where('active', true)->orderBy('position')->get() as $collection)
+                @php($footerCollections = \App\Models\ProductCollection::where('active', true)->orderBy('position')->limit(6)->get())
+                @foreach ($footerCollections->take(5) as $collection)
                     <a href="{{ localized_route('home') }}/collections/{{ $collection->url }}">{{ $collection->title }}</a>
                 @endforeach
+                @if ($footerCollections->count() > 5)
+                    <a href="{{ localized_route('collections') }}" class="text-white!">{{ __('View all') }} →</a>
+                @endif
             </nav>
         </article>
         <article class="md:text-right space-y-8 order-2 md:order-3">
